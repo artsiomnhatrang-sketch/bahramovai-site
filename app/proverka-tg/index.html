@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Проверка: взломан ли телеграм</title>
+<meta name="description" content="Шесть вопросов - и понятно, взломан ли ваш телеграм и что делать сейчас.">
+<link rel="canonical" href="https://bahramovai.com/blog/kak-proverit-vzloman-li-telegram.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+a { color: var(--orange, var(--accent, #f4672a)); }
+:root{--orange:#f4672a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#e8e8e8;font:400 16px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font:800 34px/1.05 'Fira Sans Extra Condensed',sans-serif;margin:0 0 10px;color:#fff;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+h1 span{color:var(--orange)}
+.lid{margin:0 0 14px;font-size:15px;color:#a5a5a5}
+.q{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.q p{margin:0 0 10px;font-size:16px;color:#e8e8e8}
+.q p span{display:block;margin-top:4px;font-size:14px;color:#8f8f8f}
+.q div{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;min-width:76px;padding:0 18px;border:1.5px solid rgba(255,255,255,.32);border-radius:100px;background:transparent;color:#e8e8e8;font:600 15px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.on{background:var(--orange);border-color:var(--orange);color:#000}
+.itog{display:none;margin-top:22px;padding:18px;border-left:3px solid var(--orange);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0}
+.itog.show{display:block}
+.itog strong{color:var(--orange)}
+.kn{display:flex;flex-direction:column;gap:10px;margin:16px 0 0}
+.kn a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:100px;text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.kn .glav{background:var(--orange);color:#000}
+.kn .vtor{border:1.5px solid var(--orange);color:var(--orange)}
+.nekod{font-size:13px;color:#8f8f8f;margin:12px 0 0}
+.note{font-size:13px;color:#8f8f8f;margin:18px 0 0}
+.zanovo{margin-top:16px;min-width:0}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(110081984, "init", {
+        webvisor:true,
+        clickmap:true,
+        accurateTrackBounce:true,
+        trackLinks:true,
+        params:{istochnik:'bot'}
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/110081984" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<main>
+<h1>Взломан ли <span>ваш телеграм?</span></h1>
+<p class="lid">Ответьте на 6 вопросов - покажу, что это значит и что делать. Ответы нигде не сохраняются и мне не приходят.</p>
+<div id="proverka">
+<div class="q" data-k="kod"><p>1. Приходили коды входа, которых вы не запрашивали? <span>Смотрите в чате Telegram с синей галочкой - обычно он вверху списка чатов и называется Telegram.</span></p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button><button type="button" data-v="n">Не смотрел</button></div></div>
+<div class="q" data-k="novvhod"><p>2. Там же было сообщение о новом входе с устройства, которое вы не узнаёте?</p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button><button type="button" data-v="n">Не смотрел</button></div></div>
+<div class="q" data-k="seans"><p>3. В Устройствах есть сеанс, который вы не узнаёте? <span>Настройки → Устройства. Сомневаетесь, ваш ли сеанс, - завершите все другие и войдите заново: если он был ваш, просто введёте код ещё раз.</span></p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button><button type="button" data-v="n">Не смотрел</button></div></div>
+<div class="q" data-k="pisma"><p>4. Знакомые получали от вас сообщения, которых вы не писали - просьбы о деньгах, ссылки, голосования?</p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button></div></div>
+<div class="q" data-k="smena"><p>5. Без вас сменились имя, фото, имя пользователя, облачный пароль или почта?</p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button></div></div>
+<div class="q" data-k="vhod"><p>6. Вы сейчас можете войти в свой аккаунт?</p><div><button type="button" data-v="1">Да</button><button type="button" data-v="0">Нет</button></div></div>
+<div class="itog" aria-live="polite"></div>
+</div>
+<p class="note">Подробно о каждом признаке - в <a href="https://bahramovai.com/blog/kak-proverit-vzloman-li-telegram.html" data-vneshn>статье на сайте</a>.</p>
+</main>
+<script>
+(function(){
+var tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#000000');tg.setBackgroundColor('#000000')}catch(_){}}
+var S='https://bahramovai.com/blog/';
+function goal(n,p){try{ym(110081984,'reachGoal',n,Object.assign({istochnik:'bot'},p||{}))}catch(_){}}
+function lichka(t){return 'https://t.me/bahramovartsiom?text='+encodeURIComponent('Здравствуйте! Я из бота, прошёл проверку взлома Telegram. Итог: '+t)}
+function knopki(t){return '<div class="kn"><a class="glav" href="'+lichka(t)+'" data-lichka>Написать Артёму в Telegram</a></div><p class="nekod">Коды из Telegram и облачный пароль я не прошу и не приму: нужно только описать, что случилось.</p>'}
+var ITOG={
+net:'<strong>Доступа нет.</strong> Возможно, аккаунт угнали. То же бывает, если сменилась SIM-карта, не приходит код, забыт облачный пароль или сработал лимит попыток. Просит облачный пароль, которого вы не ставили, - это больше похоже на взлом. Что сделать сейчас: 1) не запрашивайте код раз за разом; 2) если аккаунт ещё открыт на другом вашем устройстве - зайдите оттуда в Настройки → Устройства и завершите чужие сеансы; 3) напишите в <a href="'+S+'podderzhka-telegram-kak-napisat-2026.html" data-vneshn>поддержку Telegram</a>. Подробно - в <a href="'+S+'telegram-akkaunt-ugon-fishing-2026.html" data-vneshn>статье о том, что делать, если взломали телеграм</a>.'+knopki('нет доступа к аккаунту, нужна помощь'),
+vzlom:'<strong>Признаки взлома есть.</strong> Прямо сейчас: Настройки → Устройства → Завершить все другие сеансы, затем включите облачный пароль с почтой, к которой доступ только у вас. Если сеанс был ваш, вы просто введёте код ещё раз. Если облачный пароль без вас сменили, старый вы не введёте - порядок восстановления в <a href="'+S+'telegram-akkaunt-ugon-fishing-2026.html" data-vneshn>статье о том, что делать при взломе</a>. Если чужих сеансов нет, а знакомым пишут от вашего имени, проверьте, видны ли эти сообщения у вас в чатах: если не видны, это, вероятно, копия вашего профиля - пусть знакомые пожалуются на неё в Telegram.'+knopki('есть признаки взлома, нужна помощь'),
+popytka:'<strong>Кто-то пытается войти.</strong> Чужого сеанса нет, код вы никому не называли - значит, вход не состоялся. Никому не называйте коды из чата Telegram и включите облачный пароль - тогда одного кода для входа не хватит.'+knopki('кто-то пытается войти, хочу защитить аккаунт'),
+chisto:'<strong>По этим ответам взлома не видно.</strong> Это не гарантия: если знакомые жалуются на ваши сообщения или телефон ведёт себя странно, проверьте само устройство и снова загляните в Устройства. Чтобы так и оставалось, включите облачный пароль, проверьте почту для его восстановления и поставьте автоматическое завершение неактивных сеансов.'+knopki('взлома не видно, хочу проверить защиту'),
+nesmotrel:'<strong>Сначала посмотрите.</strong> Откройте Настройки → Устройства и чат Telegram с синей галочкой, потом вернитесь к вопросам - без этого проверка не скажет ничего определённого.'};
+function itog(o){if(o.vhod==='0')return'net';if(o.seans==='1'||o.novvhod==='1'||o.pisma==='1'||o.smena==='1')return'vzlom';if(o.kod==='1')return'popytka';for(var k in o)if(o[k]==='n')return'nesmotrel';return'chisto';}
+var box=document.getElementById('proverka'),otv={},nachal=false,poslal=false,tekItog='';
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.closest('.q');
+q.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});otv[q.dataset.k]=b.dataset.v;
+if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.selectionChanged()}catch(_){}}
+if(!nachal){nachal=true;goal('tg_bot_proverka_start')}
+if(Object.keys(otv).length===6){tekItog=itog(otv);var el=box.querySelector('.itog');el.innerHTML=ITOG[tekItog];el.classList.add('show');
+if(!poslal){poslal=true;goal('tg_bot_proverka_itog',{itog:tekItog});setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},50)}}
+});
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+if(a.hasAttribute('data-lichka')){goal('tg_bot_proverka_napisat',{itog:tekItog});
+  if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink(a.href);try{setTimeout(function(){tg.close()},300)}catch(_){}}return}
+if(a.hasAttribute('data-vneshn')&&tg&&tg.openLink){e.preventDefault();tg.openLink(a.href)}
+});
+})();
+</script>
+</body>
+</html>
